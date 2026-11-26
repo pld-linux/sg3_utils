@@ -5,14 +5,16 @@
 Summary:	Utilities and test programs for the Linux sg version 3 device driver
 Summary(pl.UTF-8):	Programy narzędziowe i testowe dla linuksowego sterownika sg w wersji 3
 Name:		sg3_utils
-Version:	1.48
+Version:	1.49
 Release:	1
 License:	GPL v2 (utilities), BSD (library)
 Group:		Applications/System
 Source0:	http://sg.danny.cz/sg/p/%{name}-%{version}.tar.xz
-# Source0-md5:	0024393d2d2942cc081ce613d98db68a
-Patch0:		%{name}-rescan-scsi-bus.sh.patch
+# Source0-md5:	8ee881a470b95fa4af2ec4c9e245b50c
 URL:		http://sg.danny.cz/sg/sg3_utils.html
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool
 BuildRequires:	rpmbuild(macros) >= 1.527
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
@@ -68,6 +70,11 @@ Statyczna wersja biblioteki sgutils2.
 cp -p scripts/README README.scripts
 
 %build
+%{__libtoolize}
+%{__aclocal}
+%{__autoconf}
+%{__autoheader}
+%{__automake}
 %configure \
 	%{__enable_disable static_libs static}
 
@@ -112,6 +119,7 @@ rm -rf $RPM_BUILD_ROOT
 /lib/udev/rules.d/59-fc-wwpn-id.rules
 /lib/udev/rules.d/59-scsi-cciss_id.rules
 %{_mandir}/man8/rescan-scsi-bus.sh.8*
+%{_mandir}/man8/scsi-rescan.8*
 %{_mandir}/man8/scsi_*.8*
 %{_mandir}/man8/sg3_utils.8*
 %{_mandir}/man8/sg3_utils_json.8*
