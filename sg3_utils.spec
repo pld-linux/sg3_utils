@@ -12,9 +12,9 @@ Group:		Applications/System
 Source0:	http://sg.danny.cz/sg/p/%{name}-%{version}.tar.xz
 # Source0-md5:	8ee881a470b95fa4af2ec4c9e245b50c
 URL:		http://sg.danny.cz/sg/sg3_utils.html
-BuildRequires:	autoconf
+BuildRequires:	autoconf >= 2.50
 BuildRequires:	automake
-BuildRequires:	libtool
+BuildRequires:	libtool >= 2:2
 BuildRequires:	rpmbuild(macros) >= 1.527
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
@@ -43,7 +43,7 @@ Summary:	Header files for sgutils2 library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki sgutils2
 License:	BSD
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for sgutils2 library.
@@ -56,7 +56,7 @@ Summary:	Static sgutils2 library
 Summary(pl.UTF-8):	Statyczna biblioteka sgutils2
 License:	BSD
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static version of sgutils2 library.
@@ -109,8 +109,8 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/sginfo
 %attr(755,root,root) %{_bindir}/sgm_dd
 %attr(755,root,root) %{_bindir}/sgp_dd
-%attr(755,root,root) %{_libdir}/libsgutils2-%{version}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsgutils2-%{version}.so.2
+%{_libdir}/libsgutils2-%{version}.so.*.*.*
+%ghost %{_libdir}/libsgutils2-%{version}.so.2
 /lib/udev/rules.d/00-scsi-sg3_config.rules
 /lib/udev/rules.d/40-usb-blacklist.rules
 /lib/udev/rules.d/54-before-scsi-sg3_id.rules
@@ -130,7 +130,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libsgutils2.so
+%{_libdir}/libsgutils2.so
 %{_includedir}/scsi/sg_*.h
 
 %if %{with static_libs}
