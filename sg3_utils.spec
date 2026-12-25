@@ -89,6 +89,7 @@ rm -rf $RPM_BUILD_ROOT
 install scripts/rescan-scsi-bus.sh $RPM_BUILD_ROOT%{_bindir}
 
 install -d $RPM_BUILD_ROOT/lib/udev/rules.d
+install scripts/fc_wwpn_id $RPM_BUILD_ROOT/lib/udev/
 install scripts/*.rules $RPM_BUILD_ROOT/lib/udev/rules.d
 
 # no external dependencies
@@ -118,6 +119,7 @@ rm -rf $RPM_BUILD_ROOT
 /lib/udev/rules.d/58-scsi-sg3_symlink.rules
 /lib/udev/rules.d/59-fc-wwpn-id.rules
 /lib/udev/rules.d/59-scsi-cciss_id.rules
+%attr(755,root,root) /lib/udev/fc_wwpn_id
 %{_mandir}/man8/rescan-scsi-bus.sh.8*
 %{_mandir}/man8/scsi-rescan.8*
 %{_mandir}/man8/scsi_*.8*
